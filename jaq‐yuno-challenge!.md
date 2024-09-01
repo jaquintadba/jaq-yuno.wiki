@@ -31,6 +31,23 @@ Automate regular backups using tools like pg_dump or cloud-native solutions (e.g
 ### MySQL
 
 ### PostgreSQL
+**pg_dump** is a utility for backing up a PostgreSQL database. It makes consistent backups even if the database is being used concurrently.
+Example:
+pg_dump -h server.db.com -U postgres -p 5432 -d database-name -v -Fp -b -f "/Users/jalvarezq/pg_dump_backup_staging.dmp"
+
+**pg_dumpall** is a utility for writing out (“dumping”) all PostgreSQL databases of a cluster into one script file. 
+Example:
+pg_dumpall -U postgres -p 5432 -h server.db.com --database=database-name --file="/home/jalvarezq/pg_dumpall_backup_prod.dmp"
+
+**pg_basebackup** makes an exact copy of the database cluster's files, including the WAL files needed for point-in-time recovery.
+Example:
+pg_basebackup -D /target_dir -h master.example.com --checkpoint=fast --xlog-method=stream -R
+--Full backup
+pg_basebackup -P -v -Fp -D /var/lib/pgsql/10/backups --label=PG_FULL_DEV_01
+
+**pgBackRest** is a reliable backup and restore solution for PostgreSQL that seamlessly scales up to the largest databases and workloads.
+pgbackrest --stanza=pgbacksand --type=full --log-level-stderr=info backup
+
 
 ## Performance Tuning: 
 Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
