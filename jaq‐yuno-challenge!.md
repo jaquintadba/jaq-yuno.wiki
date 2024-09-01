@@ -67,7 +67,7 @@ Use Grafana or Datadog to monitor **PostgreSQL** / **MySQL** metrics (e.g., CPU 
 Set up pgbadger to visualize metrics such as connections, query execution times, and disk usage.
 Example:
 --scheduled in crontab
-`55 23  *   *   *   /usr/bin/pgbadger -q `find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log"` -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat`
+"55 23  *   *   *   /usr/bin/pgbadger -q find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log" -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat"
 
 
 # 4. Patching
