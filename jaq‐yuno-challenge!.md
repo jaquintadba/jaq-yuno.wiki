@@ -61,14 +61,14 @@ Example Cron Job for Backups:
 # 3. Observability
 Monitoring:
 
-Use Prometheus with Grafana or Datadog to monitor PostgreSQL metrics (e.g., CPU usage, memory, I/O, slow queries).
-Enable logging in PostgreSQL for slow queries and other critical events.
-Prometheus PostgreSQL Exporter:
+Use Grafana or Datadog to monitor **PostgreSQL** / **MySQL** metrics (e.g., CPU usage, memory, I/O, slow queries).
 
-Install and configure postgres_exporter to expose PostgreSQL metrics to Prometheus.
-Example Grafana Dashboard:
+**pgbadger** tool (PostgreSQL log analyzer with fully detailed reports and graphs)
+Set up pgbadger to visualize metrics such as connections, query execution times, and disk usage.
+Example:
+--scheduled in crontab
+`55 23  *   *   *   /usr/bin/pgbadger -q `find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log"` -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat`
 
-Set up a Grafana dashboard to visualize metrics such as connections, query execution times, and disk usage.
 
 # 4. Patching
 Apply patches to your PostgreSQL instance using automated scripts or managed database services that support automatic patching (e.g., AWS RDS).
