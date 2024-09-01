@@ -1,7 +1,5 @@
 
-# Welcome to the JulioAlvarez-Yuno challenge!
-
-Here’s how I resolve each aspect:
+Here’s how I resolve each aspect for MySQL and PostgreSQL:
 
 # 1. Infrastructure as Code (IaC)
 Using tools like Terraform or AWS CloudFormation to manage the database infrastructure.
@@ -14,23 +12,13 @@ Once Terraform is installed on your machine, create a Terraform Configuration Fi
   ``region = "us-west-2"``
 ``}``
 
-``resource "aws_db_instance" "postgres" {``
-  ``allocated_storage    = 20``
-  ``engine               = "postgres"``
-  ``engine_version       = "14.0"``
-  ``instance_class       = "db.t2.micro"``
-  ``name                 = "mydb"``
-  ``username             = "admin"``
-  ``password             = "password"``
-  ``parameter_group_name = "default.postgres14"``
-  ``skip_final_snapshot  = true``
-``}``
 ***
 
 
 Deploy the Database:
-`terraform init`
-`terraform apply`
+1. terraform init
+1. terraform apply
+
 ***
 This example deploys a PostgreSQL instance on AWS.
 
@@ -38,8 +26,15 @@ This example deploys a PostgreSQL instance on AWS.
 # 2. Maintenance
 Routine Tasks:
 
-Backups: Automate regular backups using tools like pg_dump or cloud-native solutions (e.g., AWS RDS snapshots).
-Performance Tuning: Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
+## Backups: 
+Automate regular backups using tools like pg_dump or cloud-native solutions (e.g., AWS RDS snapshots).
+### MySQL
+
+### PostgreSQL
+
+## Performance Tuning: 
+Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
+
 Example Cron Job for Backups:
 
 
