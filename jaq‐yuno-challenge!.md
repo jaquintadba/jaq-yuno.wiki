@@ -3,25 +3,17 @@ Here’s how I resolve each aspect for MySQL and PostgreSQL:
 
 # 1. Infrastructure as Code (IaC)
 Using tools like Terraform or AWS CloudFormation to manage the database infrastructure.
-
+> 
 Example with Terraform:
-
-Once Terraform is installed on your machine, create a Terraform Configuration File:
-***
-``provider "aws" {``
-  ``region = "us-west-2"``
-``}``
-
-***
-
+> 
+**see TS files into the CODE section**
+- deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
+- deploys a PostgreSQL instance on AWS.
 
 Deploy the Database:
 1. terraform init
-1. terraform apply
-
-***
-This example deploys a PostgreSQL instance on AWS.
-
+1. terraform plan
+1. terraform apply -auto-approve 
 
 # 2. Maintenance
 Routine Tasks:
