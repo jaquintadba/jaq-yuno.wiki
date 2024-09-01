@@ -106,6 +106,14 @@ Minimal or zero downtime migration can be achieved
 Example:
 > PG v9.6 (or higher)   to   Aurora PG v12.7 (or higher)
 
+https://medium.com/arvind-blogs/migrating-self-managed-postgresql-9-6-to-aws-aurora-postgresql-12-7-or-13-4-ff8f6d42434d
+
+CHATGPG
+https://chatgpt.com/c/75b1187b-7e2c-4d6a-bc17-336cdc144995
+
+PostgreSQL Migration using “pg_logical”
+
+
 # 6. Fixes
 Identify issues through logs or monitoring systems and address them promptly.
 Example: If a specific query is causing performance issues, analyze the execution plan and optimize it.
