@@ -8,7 +8,9 @@ Example with Terraform:
 > 
 **see TS files into the CODE section**
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
-- deploys a PostgreSQL instance on AWS.
+      **create database mydatabase**
+
+- and Glue process to ingest data in DynamoDB table using a bucket.
 
 Deploy the Database:
 1. terraform init
