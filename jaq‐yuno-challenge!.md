@@ -32,21 +32,27 @@ Automate regular backups using tools like pg_dump or cloud-native solutions (e.g
 
 ### PostgreSQL
 **pg_dump** is a utility for backing up a PostgreSQL database. It makes consistent backups even if the database is being used concurrently.
+> 
 Example:
-pg_dump -h server.db.com -U postgres -p 5432 -d database-name -v -Fp -b -f "/Users/jalvarezq/pg_dump_backup_staging.dmp"
+> pg_dump -h server.db.com -U postgres -p 5432 -d database-name -v -Fp -b -f "/Users/jalvarezq/pg_dump_backup_staging.dmp"
 
 **pg_dumpall** is a utility for writing out (“dumping”) all PostgreSQL databases of a cluster into one script file. 
+> 
 Example:
-pg_dumpall -U postgres -p 5432 -h server.db.com --database=database-name --file="/home/jalvarezq/pg_dumpall_backup_prod.dmp"
+> pg_dumpall -U postgres -p 5432 -h server.db.com --database=database-name --file="/home/jalvarezq/pg_dumpall_backup_prod.dmp"
 
 **pg_basebackup** makes an exact copy of the database cluster's files, including the WAL files needed for point-in-time recovery.
+> 
 Example:
-pg_basebackup -D /target_dir -h master.example.com --checkpoint=fast --xlog-method=stream -R
+> pg_basebackup -D /target_dir -h master.example.com --checkpoint=fast --xlog-method=stream -R
+> 
 --Full backup
-pg_basebackup -P -v -Fp -D /var/lib/pgsql/10/backups --label=PG_FULL_DEV_01
+> pg_basebackup -P -v -Fp -D /var/lib/pgsql/10/backups --label=PG_FULL_DEV_01
 
 **pgBackRest** is a reliable backup and restore solution for PostgreSQL that seamlessly scales up to the largest databases and workloads.
-pgbackrest --stanza=pgbacksand --type=full --log-level-stderr=info backup
+> 
+Example:
+> pgbackrest --stanza=pgbacksand --type=full --log-level-stderr=info backup
 
 
 ## Performance Tuning: 
@@ -65,10 +71,11 @@ Use Grafana or Datadog to monitor **PostgreSQL** / **MySQL** metrics (e.g., CPU 
 
 **pgbadger** tool (PostgreSQL log analyzer with fully detailed reports and graphs)
 Set up pgbadger to visualize metrics such as connections, query execution times, and disk usage.
+> 
 Example:
+> 
 --scheduled in crontab
-"55 23  *   *   *   /usr/bin/pgbadger -q find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log" -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat"
-
+> 55 23  *   *   *   /usr/bin/pgbadger -q find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log" -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat
 
 # 4. Patching
 Apply patches to your PostgreSQL instance using automated scripts or managed database services that support automatic patching (e.g., AWS RDS).
@@ -76,31 +83,28 @@ Test patches in a staging environment before applying them to production.
 Example: Manual Patching:
 
 # Update the package repository
-sudo apt-get update
+> sudo apt-get update
 
 # Upgrade PostgreSQL to the latest patch version
-sudo apt-get install postgresql-14
-5. Migrations
-Tools: Use tools like Flyway or Liquibase to manage database schema changes.
+> sudo apt-get install postgresql-14
 
-Flyway Example:
+# 5. Migrations
+_Tools_: Use tools like **Flyway**, **Ora2Pg** or **Liquibase** to manage database schema changes or cloud-native solutions (e.g., AWS **DMS**).
 
-Install Flyway:
-bash
-Copy code
-brew install flyway
-Create Migration Scripts:
-sql
-Copy code
--- V1__Create_user_table.sql
-CREATE TABLE users (
-    id SERIAL PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100) UNIQUE NOT NULL
-);
-Apply Migrations:
+### “pg_dump” and “pg_restore”
+This method requires a complete downtime. 
 
-flyway -url=jdbc:postgresql://localhost:5432/mydb -user=myuser -password=mypassword migrate
+### AWS Data Migration Service (DMS)
+minimal or almost zero downtime migration
+> 
+Example:
+> PG v9.6 (or higher)   to   Aurora PG v12.7 (or higher)
+
+### “pg_logical” Extension
+Minimal or zero downtime migration can be achieved
+> 
+Example:
+> PG v9.6 (or higher)   to   Aurora PG v12.7 (or higher)
 
 # 6. Fixes
 Identify issues through logs or monitoring systems and address them promptly.
