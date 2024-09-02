@@ -10,7 +10,7 @@ Example with Terraform:
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
       **create database mydatabase**
 
-- and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket (in progress..)
+- and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket  (IN PROGRESS)
 
 Deploy the Database:
 1. terraform init
@@ -18,7 +18,7 @@ Deploy the Database:
 1. terraform apply -auto-approve 
 
 # 2. Maintenance
-Routine Tasks:
+## Routine Tasks:
 
 ## Backups: 
 Automate regular backups using tools like pg_dump, mydumper or cloud-native solutions (e.g., AWS RDS snapshots).
@@ -51,7 +51,6 @@ Example:
 Example:
 > pgbackrest --stanza=pgbacksand --type=full --log-level-stderr=info backup
 
-
 ## Performance Tuning: 
 Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
 > 
@@ -78,13 +77,12 @@ Example:
 > 55 23  *   *   *   /usr/bin/pgbadger -q find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log" -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat
 
 # 4. Patching
-Apply patches to your PostgreSQL instance using automated scripts or managed database services that support automatic patching (e.g., AWS RDS).
-Test patches in a staging environment before applying them to production.
+Apply patches to your PostgreSQL instance using automated scripts or managed database services (e.g., AWS RDS).
+> 
 Example: Manual Patching:
-
+> 
 # Update the package repository
 > sudo apt-get update
-
 # Upgrade PostgreSQL to the latest patch version
 > sudo apt-get install postgresql-14
 
@@ -95,30 +93,61 @@ _Tools_: Use tools like **Flyway**, **Ora2Pg** or **Liquibase** to manage databa
 This method requires a complete downtime. 
 
 ### AWS Data Migration Service (DMS)
-minimal or almost zero downtime migration
+Minimal or almost zero downtime migration
 > 
 Example:
 > PG v9.6 (or higher)   to   Aurora PG v12.7 (or higher)
 
-### “pg_logical” Extension
+### “pglogical” Extension
 Minimal or zero downtime migration can be achieved
 > 
 Example:
-> PG v9.6 (or higher)   to   Aurora PG v12.7 (or higher)
+> psql --host=endpoint.rds.amazonaws.com --port=5432 --username=postgres --password --dbname=db
+> SHOW shared_preload_libraries;
+> SHOW wal_level;
+> CREATE EXTENSION pglogical;
+> 
+Reboot in AWS console or by CLI:
+> aws rds reboot-db-instance \
+    --db-instance-identifier instance \
+    --region aws-region
+> SELECT pglogical.create_node(
+    node_name := 'node1/2',
+    dsn := 'endpoint1/2.rds.amazonaws.com port=5432 sslmode=require dbname=cluster1/2 user=pguser password=xyz');
 
-PostgreSQL Migration using “pg_logical”
+> SELECT pglogical.create_subscription(
+    subscription_name := 'cluster2_sub',
+    provider_dsn := 'host=cluster2.rds.amazonaws.com port=5432 sslmode=require dbname=cluster1 user=pguser password=xyz',
+    replication_sets := ARRAY['default'],
+    synchronize_data := true,
+    forward_origins := '{}' );
+> SELECT * FROM tab1;
+> INSERT INTO tab1 VALUES (100, 'cluster 1 and test in 2', 100);
+> SELECT pglogical.replication_set_add_all_tables('default', ARRAY['public']);
+t
+> 
+Monitoring logical replication lag
+> SELECT pid, usename, application_name, client_addr, state, sync_state,
+       pg_wal_lsn_diff(sent_lsn, write_lsn) as write_lag,
+       pg_wal_lsn_diff(sent_lsn, flush_lsn) as flush_lag, 
+       pg_wal_lsn_diff(sent_lsn, replay_lsn) as replay_lag, 
+       pg_wal_lsn_diff(sent_lsn, replay_lsn) as total_lag 
+  FROM pg_stat_replication 
+ WHERE usename='pguser';
 
 
 # 6. Fixes
-Identify issues through logs or monitoring systems and address them promptly.
-Example: If a specific query is causing performance issues, analyze the execution plan and optimize it.
-Example: Analyze and Optimize a Query:
+Identify issues from logs or monitoring with DataDog (or similar tool).
+>
+examples
+>
+sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
 
-
-EXPLAIN ANALYZE 
-SELECT * 
-FROM users 
-WHERE email = 'example@example.com';
+$ ps -fea | grep postgres
+$ top -o mem
+$ ps aux --sort -pmem |more
+$ tail -100f /var/log/syslog
+$ tail -f /var/log/mysql/mysql.log
 
 # 7. Ad-Hoc Custom Queries
 Sometimes, you’ll need to run custom SQL queries for analysis, reporting, or troubleshooting.
@@ -180,13 +209,16 @@ Use Bash, shell or Python(or other) scripts to automate routine tasks like backu
 > 
 Example with Linux shell script for Onprem and AWS database instances:
 > 
-**see these files xtrabackup_install_centos6.sh, mysql_wms_resync.sh into the CODE section**
+**see these files _xtrabackup_install_centos6.sh_, _mysql_wms_resync.sh _into the CODE section**
 
 # 9. Security & Compliance
-Regularly update your PostgreSQL version to include the latest security patches.
-Use encryption for data at rest and in transit.
-Implement role-based access control (RBAC) and audit logs to comply with security standards.
+* Regularly update database instances with the latest security patches.
+* Use encryption for data at rest and in transit.
+* Implement role-based access control and audit logs to comply with security standards.
 
 # 10. Documentation
 Document all procedures, including infrastructure setup, maintenance tasks, migration processes, and any custom scripts used.
-By following these steps and using the right tools, you can effectively manage PostgreSQL instances with an automated, scalable, and secure approach.
+>
+Examples:
+> Confluence application
+> In files with comments into the code and controlled/versioned in a repository (e.g., github/gitlab)
