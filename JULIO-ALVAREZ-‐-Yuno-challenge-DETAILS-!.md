@@ -8,7 +8,6 @@ Example with Terraform:
 > 
 **see TS files into the CODE section**
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
->      **create database mydatabase**
 
 - and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket  (IN PROGRESS)
 
@@ -60,6 +59,14 @@ Examples:
 * CREATE INDEX, REINDEX
 * PARTITIONING
 
+-- TUNING in large tables:
+**Increasing autovacuum frequency in large PostgreSQL tables
+**Partitions introduce a more efficient method to handle bloat
+>
+ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_scale_factor = 0.0);
+ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_threshold = 1000);
+ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_limit = 500);
+ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_delay = 10);
 
 # 3. Observability
 Monitoring:
