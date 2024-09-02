@@ -250,11 +250,15 @@ Example with Linux shell script for Onprem and AWS database instances:
 >
 _xtrabackup_install_centos6.sh_
 >
-Automatic AWS/GCP Inventory (extract information from Cloud provider and build CSV files and upload into a bucket)
+Automatic Percona xtraBackup setup utility on servers with CentOs v6
 >
 _mysql_wms_resync.sh _
 >
+Check and fix the replication instance every 1min (from Aurora RDS MySQL to GCP MariaDB on VM)
+>
 _cloud-inventory.sh_
+>
+Automatic AWS/GCP Inventory (extract information from Cloud provider and build CSV files and upload into a bucket)
 >
 
 # 9. Security & Compliance
