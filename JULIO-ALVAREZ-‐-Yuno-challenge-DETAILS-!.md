@@ -54,11 +54,11 @@ Example:
 ## Performance Tuning: 
 Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
 > 
-Example:
-> 
-CLUSTER, VACUUM FULL 
-CREATE INDEX, REINDEX
-PARTITIONING
+Examples:
+
+* CLUSTER, VACUUM FULL 
+* CREATE INDEX, REINDEX
+* PARTITIONING
 
 
 # 3. Observability
@@ -140,21 +140,20 @@ Monitoring logical replication lag
 Identify issues from logs or monitoring with DataDog (or similar tool).
 >
 examples
->
-sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
+> sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
 
-$ ps -fea | grep postgres
-$ top -o mem
-$ ps aux --sort -pmem |more
-$ tail -100f /var/log/syslog
-$ tail -f /var/log/mysql/mysql.log
+> $ ps -fea | grep postgres
+> $ top -o mem
+> $ ps aux --sort -pmem |more
+> $ tail -100f /var/log/syslog
+> $ tail -f /var/log/mysql/mysql.log
 
 # 7. Ad-Hoc Custom Queries
 Sometimes, you’ll need to run custom SQL queries for analysis, reporting, or troubleshooting.
 
 ### MySQL
 -- database size
-SELECT table_schema "Data Base Name",
+> SELECT table_schema "Data Base Name",
 CONCAT(ROUND(SUM(data_length) / (1024*1024*1024),2),'G') DATA,
 CONCAT(ROUND(SUM(index_length)/ (1024*1024*1024),2),'G') INDEXES,
 CONCAT(ROUND((sum(data_length)+sum(index_length))/(1024*1024*1024), 2),'G') 'TOTAL SIZE',
@@ -164,7 +163,7 @@ GROUP BY table_schema
 ORDER BY table_schema;
 
 -- Find blocking activity
-SELECT
+> SELECT
   r.trx_id waiting_trx_id,
   r.trx_mysql_thread_id waiting_thread,
   r.trx_query waiting_query,
@@ -178,20 +177,20 @@ INNER JOIN information_schema.innodb_trx r
   ON r.trx_id = w.requesting_engine_transaction_id;
 
 -- kill sessions by user and database
-select concat('CALL mysql.rds_kill( ',id,');') from information_schema.processlist where user='user' and DB='database';
+> select concat('CALL mysql.rds_kill( ',id,');') from information_schema.processlist where user='user' and DB='database';
 
 ### PostgreSQL
 -- Find users who haven’t logged in within the last 6 months
-SELECT id, name, email
+> SELECT id, name, email
 FROM users
 WHERE last_login < NOW() - INTERVAL '6 months';
 
 -- kill sessions
-SELECT procpid, current_query FROM pg_stat_activity;
+> SELECT procpid, current_query FROM pg_stat_activity;
 SELECT pg_terminate_backend('10566');
 
 -- Find blocking activity
-SELECT bl.pid AS blocked_pid,
+> SELECT bl.pid AS blocked_pid,
      a.usename AS blocked_user,
      a.query AS blocked_statement
 FROM  pg_catalog.pg_locks bl
@@ -199,7 +198,7 @@ JOIN pg_catalog.pg_stat_activity a  ON a.pid = bl.pid
 WHERE NOT bl.granted;
 
 -- database size
-SELECT oid, pg_database.datname, 
+> SELECT oid, pg_database.datname, 
 pg_size_pretty(pg_database_size(pg_database.datname)) AS size 
 FROM pg_database;
 
