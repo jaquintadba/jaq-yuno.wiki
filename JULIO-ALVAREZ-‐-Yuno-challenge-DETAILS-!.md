@@ -118,12 +118,12 @@ Minimal or zero downtime migration can be achieved
 Example:
 >
 -- Modify the postgresql.conf file on both the source and target 
->
-wal_level = logical
-max_replication_slots = 4
-max_wal_senders = 4
-listen_addresses = '*'
-max_worker_processes = 10
+
+> wal_level = logical
+> max_replication_slots = 4
+> max_wal_senders = 4
+> listen_addresses = '*'
+> max_worker_processes = 10
 
 > psql --host=endpoint.rds.amazonaws.com --port=5432 --username=postgres --password --dbname=db
 > SHOW shared_preload_libraries;
