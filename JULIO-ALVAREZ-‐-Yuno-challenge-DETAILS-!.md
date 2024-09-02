@@ -170,7 +170,10 @@ Monitoring logical replication lag
 # 6. Fixes
 Identify issues from logs or monitoring with DataDog (or similar tools).
 >
-examples
+examples:
+
+> Using Amazon RDS Performance Insights for database performance tuning and monitoring
+
 > sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
 
 > $ ps -fea | grep postgres
