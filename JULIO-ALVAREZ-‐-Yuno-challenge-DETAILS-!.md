@@ -220,5 +220,5 @@ Example with Linux shell script for Onprem and AWS database instances:
 Document all procedures, including infrastructure setup, maintenance tasks, migration processes, and any custom scripts used.
 >
 Examples:
-> Confluence application
-> In files with comments into the code and controlled/versioned in a repository (e.g., github/gitlab)
+* Confluence application
+* In files with comments into the code and controlled/versioned in a repository (e.g., github/gitlab)
