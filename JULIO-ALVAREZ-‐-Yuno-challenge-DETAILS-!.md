@@ -9,7 +9,7 @@ Example with Terraform:
 ==> **see TS files into the CODE section**
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
 
-- and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket  (IN PROGRESS)
+- and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket  (PENDING...)
 
 Deploy the Database:
 1. terraform init
@@ -246,7 +246,10 @@ Use Bash, shell or Python(or other) scripts to automate routine tasks like backu
 > 
 Example with Linux shell script for Onprem and AWS database instances:
 > 
-==>  **see these files _xtrabackup_install_centos6.sh_, _mysql_wms_resync.sh _into the CODE section**
+==>  **see the following files into the CODE section**
+_xtrabackup_install_centos6.sh_
+_mysql_wms_resync.sh _
+_cloud-inventory.sh_
 
 # 9. Security & Compliance
 * Regularly update database instances with the latest security patches.
