@@ -129,39 +129,42 @@ Example:
 
 > max_worker_processes = 10
 
-> psql --host=endpoint.rds.amazonaws.com --port=5432 --username=postgres --password --dbname=db
-> SHOW shared_preload_libraries;
-> SHOW wal_level;
 > CREATE EXTENSION pglogical;
-> 
+
 Reboot in AWS console or by CLI:
 > aws rds reboot-db-instance \
     --db-instance-identifier instance \
     --region aws-region
-> SELECT pglogical.create_node(
-    node_name := 'node1/2',
-    dsn := 'endpoint1/2.rds.amazonaws.com port=5432 sslmode=require dbname=cluster1/2 user=pguser password=xyz');
 
-> SELECT pglogical.create_subscription(
-    subscription_name := 'cluster2_sub',
-    provider_dsn := 'host=cluster2.rds.amazonaws.com port=5432 sslmode=require dbname=cluster1 user=pguser password=xyz',
-    replication_sets := ARRAY['default'],
-    synchronize_data := true,
-    forward_origins := '{}' );
+-- on source
+> SELECT pg_create_logical_replication_slot('my_slot', 'pgoutput');
+
+-- on target
+> CREATE SUBSCRIPTION my_subscription
+CONNECTION 'host=source_server_ip dbname=your_db user=replication_user password=password'
+PUBLICATION my_publication
+WITH (create_slot = false, enabled = true);
+
+-- on source
+> CREATE PUBLICATION my_publication FOR TABLE table1, table2;
 
 > SELECT * FROM tab1;
-> INSERT INTO tab1 VALUES (100, 'cluster 1 and test in 2', 100);
-> SELECT pglogical.replication_set_add_all_tables('default', ARRAY['public']);
+INSERT INTO tab1 VALUES (100, 'cluster 1 and test in 2', 100);
+SELECT pglogical.replication_set_add_all_tables('default', ARRAY['public']);
 t
-> 
+
 Monitoring logical replication lag
+> SELECT * FROM pg_stat_subscription;
+
+> SELECT * FROM pg_replication_slots;
+
 > SELECT pid, usename, application_name, client_addr, state, sync_state,
        pg_wal_lsn_diff(sent_lsn, write_lsn) as write_lag,
        pg_wal_lsn_diff(sent_lsn, flush_lsn) as flush_lag, 
        pg_wal_lsn_diff(sent_lsn, replay_lsn) as replay_lag, 
        pg_wal_lsn_diff(sent_lsn, replay_lsn) as total_lag 
   FROM pg_stat_replication 
- WHERE usename='pguser';
+ WHERE usename='replication_user';
 
 
 # 6. Fixes
