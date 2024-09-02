@@ -81,9 +81,9 @@ Apply patches to your PostgreSQL instance using automated scripts or managed dat
 > 
 Example: Manual Patching:
 > 
-# Update the package repository
+Update the package repository
 > sudo apt-get update
-# Upgrade PostgreSQL to the latest patch version
+Upgrade PostgreSQL to the latest patch version
 > sudo apt-get install postgresql-14
 
 # 5. Migrations
