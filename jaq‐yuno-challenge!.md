@@ -10,7 +10,7 @@ Example with Terraform:
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
       **create database mydatabase**
 
-- and Glue process to ingest data in DynamoDB table using a bucket.
+- and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket (in progress..)
 
 Deploy the Database:
 1. terraform init
@@ -21,8 +21,11 @@ Deploy the Database:
 Routine Tasks:
 
 ## Backups: 
-Automate regular backups using tools like pg_dump or cloud-native solutions (e.g., AWS RDS snapshots).
+Automate regular backups using tools like pg_dump, mydumper or cloud-native solutions (e.g., AWS RDS snapshots).
+
 ### MySQL
+mysqldump -uroot -p --single-transaction --triggers --routines --events > my-bck.dmp
+mydumper -h endpoint.rds.amazonaws.com -P 3306 -u root -p -c -t 8 -l 18900 -r 100000 --regex '^('live_ar*')'  -G -v 3 -R -E -o /data_temp/live_ar_ene2024 > /home/jalvarezq/live_ar_ene2024-dump.log 2>&1
 
 ### PostgreSQL
 **pg_dump** is a utility for backing up a PostgreSQL database. It makes consistent backups even if the database is being used concurrently.
@@ -51,11 +54,12 @@ Example:
 
 ## Performance Tuning: 
 Monitor slow queries and optimize them by adjusting indexes, query structure, or database parameters.
-
-Example Cron Job for Backups:
-
-
-0 2 * * * pg_dump -U myuser -h mydbhost -F c mydb > /backups/mydb_backup_$(date +\%F).sql
+> 
+Example:
+> 
+CLUSTER, VACUUM FULL 
+CREATE INDEX, REINDEX
+PARTITIONING
 
 
 # 3. Observability
@@ -69,6 +73,8 @@ Set up pgbadger to visualize metrics such as connections, query execution times,
 Example:
 > 
 --scheduled in crontab
+> 
+Example:
 > 55 23  *   *   *   /usr/bin/pgbadger -q find /pgdata/patroni_cluster_sandbox/percona_v12/data/log/ -mmin -5 -name "postgresql*.log" -o /pgbackup/pgbadger/pg_errors-`date +\%F`.html -l /pgbackup/pgbadger/pgbadger_incremental_file.dat
 
 # 4. Patching
@@ -170,13 +176,11 @@ FROM pg_database;
 
 
 # 8. Automation & Scripting
-Use Bash scripts or Python scripts (with libraries like psycopg2 or SQLAlchemy) to automate routine tasks like backups, migrations, or maintenance jobs.
-Example Bash Script:
-
-#!/bin/bash
-# Backup Script
-PGPASSWORD="mypassword"
-pg_dump -U myuser -h mydbhost -F c mydb > /backups/mydb_backup_$(date +\%F).sql
+Use Bash, shell or Python(or other) scripts to automate routine tasks like backups, migrations, or maintenance jobs.
+> 
+Example with Linux shell script for Onprem and AWS database instances:
+> 
+**see these files xtrabackup_install_centos6.sh, mysql_wms_resync.sh into the CODE section**
 
 # 9. Security & Compliance
 Regularly update your PostgreSQL version to include the latest security patches.
