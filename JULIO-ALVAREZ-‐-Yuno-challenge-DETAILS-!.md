@@ -247,9 +247,15 @@ Use Bash, shell or Python(or other) scripts to automate routine tasks like backu
 Example with Linux shell script for Onprem and AWS database instances:
 > 
 ==>  **see the following files into the CODE section**
+>
 _xtrabackup_install_centos6.sh_
+>
+Automatic AWS/GCP Inventory (extract information from Cloud provider and build CSV files and upload into a bucket)
+>
 _mysql_wms_resync.sh _
+>
 _cloud-inventory.sh_
+>
 
 # 9. Security & Compliance
 * Regularly update database instances with the latest security patches.
