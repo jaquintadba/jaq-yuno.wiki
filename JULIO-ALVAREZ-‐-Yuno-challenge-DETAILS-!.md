@@ -80,10 +80,7 @@ Example:
 Apply patches to your PostgreSQL instance using automated scripts or managed database services (e.g., AWS RDS).
 > 
 Example: Manual Patching:
-> 
-Update the package repository
 > sudo apt-get update
-Upgrade PostgreSQL to the latest patch version
 > sudo apt-get install postgresql-14
 
 # 5. Migrations
