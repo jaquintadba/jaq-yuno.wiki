@@ -174,9 +174,13 @@ examples
 > sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
 
 > $ ps -fea | grep postgres
+
 > $ top -o mem
+
 > $ ps aux --sort -pmem |more
+
 > $ tail -100f /var/log/syslog
+
 > $ tail -f /var/log/mysql/mysql.log
 
 # 7. Ad-Hoc Custom Queries
