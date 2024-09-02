@@ -55,18 +55,18 @@ Monitor slow queries and optimize them by adjusting indexes, query structure, or
 > 
 Examples:
 
-* CLUSTER, VACUUM FULL 
+* CLUSTER, VACUUM FULL (requires an exclusive lock)
 * CREATE INDEX, REINDEX
 * PARTITIONING
 
 -- TUNING in large tables:
-**Increasing autovacuum frequency in large PostgreSQL tables
-**Partitions introduce a more efficient method to handle bloat
->
-ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_scale_factor = 0.0);
-ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_threshold = 1000);
-ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_limit = 500);
-ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_delay = 10);
+* Increasing autovacuum frequency in large PostgreSQL tables
+* Partitions introduce a more efficient method to handle bloat
+
+> ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_scale_factor = 0.0);
+> ALTER TABLE novell.workload_cost SET (autovacuum_vacuum_threshold = 1000);
+> ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_limit = 500);
+> ALTER TABLE novell.workload_cost set (autovacuum_vacuum_cost_delay = 10);
 
 # 3. Observability
 Monitoring:
@@ -126,6 +126,7 @@ Reboot in AWS console or by CLI:
     replication_sets := ARRAY['default'],
     synchronize_data := true,
     forward_origins := '{}' );
+
 > SELECT * FROM tab1;
 > INSERT INTO tab1 VALUES (100, 'cluster 1 and test in 2', 100);
 > SELECT pglogical.replication_set_add_all_tables('default', ARRAY['public']);
@@ -142,7 +143,7 @@ Monitoring logical replication lag
 
 
 # 6. Fixes
-Identify issues from logs or monitoring with DataDog (or similar tool).
+Identify issues from logs or monitoring with DataDog (or similar tools).
 >
 examples
 > sql> EXPLAIN ANALYZE SELECT * FROM users WHERE email = 'jaquintadba@gmail.com';
@@ -154,7 +155,7 @@ examples
 > $ tail -f /var/log/mysql/mysql.log
 
 # 7. Ad-Hoc Custom Queries
-Sometimes, you’ll need to run custom SQL queries for analysis, reporting, or troubleshooting.
+Custom SQL queries are used for analysis, reporting, or troubleshooting. Here some useful queries:
 
 ### MySQL
 -- database size
@@ -219,10 +220,11 @@ Example with Linux shell script for Onprem and AWS database instances:
 * Regularly update database instances with the latest security patches.
 * Use encryption for data at rest and in transit.
 * Implement role-based access control and audit logs to comply with security standards.
+* PCI, GDPR, HIPAA regulations.
 
 # 10. Documentation
 Document all procedures, including infrastructure setup, maintenance tasks, migration processes, and any custom scripts used.
 >
 Examples:
-* Confluence application
-* In files with comments into the code and controlled/versioned in a repository (e.g., github/gitlab)
+* Confluence application (or similar tools)
+* In files with comments into the code and controlled/versioned in a repository (e.g., Github/GitLab)
