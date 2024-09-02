@@ -6,7 +6,7 @@ Using tools like Terraform or AWS CloudFormation to manage the database infrastr
 > 
 Example with Terraform:
 > 
-**see TS files into the CODE section**
+==> **see TS files into the CODE section**
 - deploys an EC2 instance with MySQL client and Aurora RDS MySQL instance on AWS
 
 - and Glue process to ingest data from Aurora RDS MySQL in DynamoDB table using a bucket  (IN PROGRESS)
@@ -246,7 +246,7 @@ Use Bash, shell or Python(or other) scripts to automate routine tasks like backu
 > 
 Example with Linux shell script for Onprem and AWS database instances:
 > 
-**see these files _xtrabackup_install_centos6.sh_, _mysql_wms_resync.sh _into the CODE section**
+==>  **see these files _xtrabackup_install_centos6.sh_, _mysql_wms_resync.sh _into the CODE section**
 
 # 9. Security & Compliance
 * Regularly update database instances with the latest security patches.
