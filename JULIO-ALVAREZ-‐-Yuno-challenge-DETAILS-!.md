@@ -252,7 +252,7 @@ Example with Linux shell script for Onprem and AWS database instances:
 * Regularly update database instances with the latest security patches.
 * Use encryption for data at rest and in transit.
 * Implement role-based access control and audit logs to comply with security standards.
-* PCI, GDPR, HIPAA regulations.
+* Compliance with industry standards (PCI, GDPR, HIPAA).
 
 # 10. Documentation
 Document all procedures, including infrastructure setup, maintenance tasks, migration processes, and any custom scripts used.
